@@ -6,23 +6,29 @@ Não precisa de build: é só abrir o `index.html` ou publicar a pasta.
 ## Estrutura
 
 ```
-index.html        página única (início, a marca, coleções, produtos, encomendas)
-css/style.css     cores, fontes e layout
-js/produtos.js    CATÁLOGO: produtos, coleções, WhatsApp e Instagram
-js/main.js        filtros, cartões e links do WhatsApp
-img/logo.svg      logo (também usado como favicon)
+index.html          página única (início, a marca, coleções, produtos, encomendas)
+admin/              painel para cadastrar produtos, fotos e preços (/admin)
+css/style.css       cores, fontes e layout
+js/config.js        chaves do Supabase (onde ficam os produtos do painel)
+js/produtos.js      coleções, WhatsApp, Instagram e produtos de exemplo
+js/main.js          filtros, cartões e links do WhatsApp
+supabase/setup.sql  cria tabela, pasta de fotos e regras de segurança
+img/logo.svg        logo (também usado como favicon)
 ```
 
-## Como editar os produtos
+## Painel de produtos (/admin)
 
-Abra `js/produtos.js` e altere a lista `PRODUTOS`. Para usar foto real:
+A dona da loja entra em `/admin` com e-mail e senha e cadastra cada produto com foto,
+descrição, preço, coleção e categoria. As mudanças aparecem no site na hora.
+Para configurar (uma vez só), siga o [SUPABASE.md](SUPABASE.md).
 
-1. Coloque a foto em `img/produtos/` (ex.: `img/produtos/brinco-peixe.jpg`, de preferência quadrada).
-2. No produto, preencha `imagem: "img/produtos/brinco-peixe.jpg"`.
+Enquanto o Supabase não estiver configurado, o site mostra os produtos de exemplo de
+`js/produtos.js`. Coleções, WhatsApp e Instagram continuam sendo editados nesse arquivo.
 
-Sem foto, o site desenha uma ilustração com a cor definida em `cor`.
-Preencha `preco` (ex.: `"R$ 89,00"`) ou deixe vazio para mostrar "Consulte".
-O botão "Quero esta" abre o WhatsApp com o nome da peça já escrito.
+## Rodar localmente
+
+No VS Code, clique com o botão direito em `index.html` → **Open with Live Server**
+(ou rode `npx serve .` no terminal).
 
 ## Publicar no Vercel
 

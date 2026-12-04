@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel — Jardim Mon Dieu!</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+  <!-- Sem configuração -->
+  <section id="tela-config" class="tela-centro" hidden>
+    <div class="cartao-login">
+      <img src="../img/logo.svg" alt="" width="90" height="90">
+      <h1>Painel ainda não configurado</h1>
+      <p>Preencha <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> no arquivo <code>js/config.js</code>. O passo a passo está em <code>SUPABASE.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="tela-login" class="tela-centro" hidden>
+    <form class="cartao-login" id="form-login">
+      <img src="../img/logo.svg" alt="" width="90" height="90">
+      <p class="manuscrito">bem-vinda ao jardim</p>
+      <h1>Painel da loja</h1>
+      <label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+      <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="erro" id="erro-login" role="alert"></p>
+      <a href="../" class="voltar">← voltar ao site</a>
+    </form>
+  </section>
+
+  <!-- Painel -->
+  <section id="tela-painel" hidden>
+    <header class="painel-topo">
+      <div class="container painel-topo__linha">
+        <a href="../" class="marca" target="_blank" rel="noopener">
+          <img src="../img/logo.svg" alt="" width="44" height="44">
+          <span>Painel</span>
+        </a>
+        <div class="painel-topo__acoes">
+          <span id="usuario" class="usuario"></span>
+          <button class="btn btn--contorno btn--pequeno" id="sair" type="button">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container painel">
+      <div class="painel__cabecalho">
+        <div>
+          <h1>Produtos</h1>
+          <p id="contagem" class="contagem"></p>
+        </div>
+        <button class="btn" id="novo" type="button">+ Novo produto</button>
+      </div>
+
+      <div class="busca">
+        <input type="search" id="busca" placeholder="Buscar por nome ou coleção…" aria-label="Buscar produto">
+        <select id="busca-categoria" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+          <option value="brincos">Brincos</option>
+          <option value="cabelo">Flores de cabelo</option>
+          <option value="colares">Colares</option>
+          <option value="carnaval">Carnaval</option>
+        </select>
+      </div>
+
+      <div id="lista" class="lista-admin"></div>
+    </main>
+  </section>
+
+  <!-- Formulário do produto -->
+  <dialog id="dialogo" class="dialogo">
+    <form id="form-produto" method="dialog">
+      <div class="dialogo__topo">
+        <h2 id="titulo-form">Novo produto</h2>
+        <button type="button" class="fechar" id="fechar" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="dialogo__corpo">
+        <div class="foto-campo">
+          <div class="foto-preview" id="foto-preview">
+            <span>Sem foto</span>
+          </div>
+          <label class="btn btn--contorno btn--pequeno foto-botao">
+            Escolher foto
+            <input type="file" id="foto" accept="image/*" hidden>
+          </label>
+          <button type="button" class="link-remover" id="remover-foto" hidden>remover foto</button>
+          <small>Dica: foto quadrada, com fundo liso. Ela é reduzida automaticamente.</small>
+        </div>
+
+        <div class="campos">
+          <label class="largo">Nome *
+            <input name="nome" required maxlength="120" placeholder="Ex.: Brinco Peixe Dourado com Flor">
+          </label>
+          <label>Categoria *
+            <select name="categoria" required>
+              <option value="brincos">Brincos</option>
+              <option value="cabelo">Flores de cabelo</option>
+              <option value="colares">Colares</option>
+              <option value="carnaval">Carnaval</option>
+            </select>
+          </label>
+          <label>Coleção
+            <input name="colecao" list="lista-colecoes" maxlength="60" placeholder="Ex.: Amadas">
+            <datalist id="lista-colecoes"></datalist>
+          </label>
+          <label>Preço (R$)
+            <input name="preco" inputmode="decimal" placeholder="Ex.: 89,90 — vazio = Consulte">
+          </label>
+          <label>Ordem no site
+            <input name="ordem" type="number" step="1" value="0" title="Números menores aparecem primeiro">
+          </label>
+          <label class="largo">Descrição
+            <textarea name="descricao" rows="4" maxlength="600" placeholder="Material, tamanho, cores, como usar…"></textarea>
+          </label>
+          <label>Cor (para quando não houver foto)
+            <input name="cor" type="color" value="#A3161F">
+          </label>
+          <label class="check">
+            <input name="ativo" type="checkbox" checked> Mostrar no site
+          </label>
+        </div>
+      </div>
+
+      <div class="dialogo__rodape">
+        <p class="erro" id="erro-form" role="alert"></p>
+        <button type="button" class="btn btn--contorno" id="cancelar">Cancelar</button>
+        <button type="submit" class="btn" id="salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/produtos.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

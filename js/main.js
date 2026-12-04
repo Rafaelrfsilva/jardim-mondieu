@@ -56,8 +56,49 @@ function ilustracao(p) {
     corpo + "</svg>";
 }
 
+// ---------- preço ----------
+function formatarPreco(v) {
+  if (v === null || v === undefined || v === "") return "Consulte";
+  if (typeof v === "string") return v;
+  return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function escapar(t) {
+  return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c];
+  });
+}
+
+// ---------- carregar produtos (Supabase ou lista de exemplo) ----------
+function carregarProdutos() {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !window.supabase) {
+    estado.produtos = PRODUTOS;
+    renderProdutos();
+    return;
+  }
+  document.getElementById("lista-produtos").innerHTML = "<p class=\"vazio\">Carregando as flores…</p>";
+  var cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  cliente.from("produtos").select("*").eq("ativo", true)
+    .order("ordem", { ascending: true }).order("criado_em", { ascending: false })
+    .then(function (r) {
+      if (r.error) {
+        console.error(r.error);
+        estado.produtos = PRODUTOS;
+      } else {
+        estado.produtos = r.data.map(function (p) {
+          return {
+            nome: p.nome, categoria: p.categoria, colecao: p.colecao, descricao: p.descricao,
+            cor: p.cor, imagem: p.imagem_url,
+            preco: p.preco === null ? "" : Number(p.preco)
+          };
+        });
+      }
+      renderProdutos();
+    });
+}
+
 // ---------- coleções ----------
-var estado = { categoria: "todos", colecao: null };
+var estado = { categoria: "todos", colecao: null, produtos: [] };
 
 function renderColecoes() {
   var el = document.getElementById("lista-colecoes");
@@ -80,7 +121,7 @@ function renderColecoes() {
 
 // ---------- produtos ----------
 function renderProdutos() {
-  var lista = PRODUTOS.filter(function (p) {
+  var lista = estado.produtos.filter(function (p) {
     var okCat = estado.categoria === "todos" || p.categoria === estado.categoria;
     var okCol = !estado.colecao || p.colecao === estado.colecao;
     return okCat && okCol;
@@ -105,14 +146,16 @@ function renderProdutos() {
   }
   el.innerHTML = lista.map(function (p) {
     var midia = p.imagem
-      ? '<img src="' + p.imagem + '" alt="' + p.nome + '" loading="lazy">'
-      : ilustracao(p);
-    var msg = "Olá! Tenho interesse no produto \"" + p.nome + "\" (coleção " + p.colecao + "). Está disponível?";
+      ? '<img src="' + escapar(p.imagem) + '" alt="' + escapar(p.nome) + '" loading="lazy">'
+      : ilustracao({ nome: escapar(p.nome), categoria: p.categoria, cor: escapar(p.cor) });
+    var msg = "Olá! Tenho interesse no produto \"" + p.nome + "\"" +
+      (p.colecao ? " (coleção " + p.colecao + ")" : "") + ". Está disponível?";
     return '<article class="produto">' +
-      '<div class="produto__midia">' + midia + '<span class="etiqueta">' + p.colecao + "</span></div>" +
-      '<div class="produto__info"><h3>' + p.nome + "</h3><p>" + p.descricao + "</p>" +
-      '<div class="produto__rodape"><span class="preco">' + (p.preco || "Consulte") + "</span>" +
-      '<a class="btn btn--pequeno" href="#" data-whatsapp="' + msg.replace(/"/g, "&quot;") + '">Quero esta</a></div>' +
+      '<div class="produto__midia">' + midia +
+      (p.colecao ? '<span class="etiqueta">' + escapar(p.colecao) + "</span>" : "") + "</div>" +
+      '<div class="produto__info"><h3>' + escapar(p.nome) + "</h3><p>" + escapar(p.descricao) + "</p>" +
+      '<div class="produto__rodape"><span class="preco">' + escapar(formatarPreco(p.preco)) + "</span>" +
+      '<a class="btn btn--pequeno" href="#" data-whatsapp="' + escapar(msg) + '">Quero esta</a></div>' +
       "</div></article>";
   }).join("");
   ligarLinks(el);
@@ -153,5 +196,5 @@ window.addEventListener("scroll", function () {
 
 document.getElementById("ano").textContent = new Date().getFullYear();
 renderColecoes();
-renderProdutos();
 ligarLinks(document);
+carregarProdutos();

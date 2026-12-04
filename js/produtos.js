@@ -1,12 +1,13 @@
 /*
- * CATÁLOGO DE PRODUTOS — edite aqui!
+ * PRODUTOS DE EXEMPLO — usados só enquanto o Supabase não estiver configurado
+ * (veja SUPABASE.md). Depois disso, os produtos são cadastrados pelo painel /admin.
+ *
+ * Coleções, WhatsApp e Instagram continuam sendo editados aqui.
  *
  * categoria: "brincos" | "cabelo" | "colares" | "carnaval"
- * cor:       cor principal da flor na ilustração (usada quando não há foto)
- * imagem:    caminho de uma foto real, ex.: "img/produtos/brinco-peixe.jpg"
- *            (deixe "" para usar a ilustração automática)
+ * cor:       cor da flor na ilustração (usada quando não há foto)
+ * imagem:    caminho de uma foto, ex.: "img/produtos/brinco-peixe.jpg" ("" = ilustração)
  * preco:     ex.: "R$ 89,00" — ou "" para mostrar "Consulte"
- * colecao:   nome da coleção (aparece no cartão)
  */
 const WHATSAPP = "5581996689529";
 const INSTAGRAM = "https://www.instagram.com/jardimmondieu/";
