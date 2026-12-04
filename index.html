@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jardim Mon Dieu! — Acessórios autorais</title>
+  <meta name="description" content="Jardim Mon Dieu!: marca autoral de acessórios feitos à mão. Brincos, flores de cabelo, colares e coroas. Celebrar é necessário, principalmente a você.">
+  <meta property="og:title" content="Jardim Mon Dieu! — Acessórios autorais">
+  <meta property="og:description" content="Celebrar é necessário, principalmente a você.">
+  <meta property="og:image" content="img/logo.svg">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo" id="topo">
+    <div class="container topo__linha">
+      <a href="#inicio" class="marca">
+        <img src="img/logo.svg" alt="" width="52" height="52">
+        <span>Jardim Mon Dieu!</span>
+      </a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="#sobre">A marca</a>
+        <a href="#colecoes">Coleções</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#encomendas">Encomendas</a>
+        <a class="btn btn--pequeno" href="#" data-whatsapp="Olá! Vim pelo site da Jardim Mon Dieu!">Fale com a gente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="manuscrito">marca autoral de acessórios</p>
+          <h1>Celebrar é necessário, <em>principalmente a você.</em></h1>
+          <p class="hero__sub">Brincos, flores de cabelo, colares e coroas feitos à mão: acessórios que são o mais que a vida deve ser.</p>
+          <div class="hero__acoes">
+            <a href="#produtos" class="btn">Ver produtos</a>
+            <a href="#" class="btn btn--contorno" data-instagram>@jardimmondieu</a>
+          </div>
+        </div>
+        <div class="hero__arte" aria-hidden="true">
+          <div class="hero__sol"></div>
+          <img src="img/logo.svg" alt="" class="hero__logo">
+          <span class="petala p1"></span><span class="petala p2"></span><span class="petala p3"></span>
+        </div>
+      </div>
+      <svg class="onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90, 480 0, 720 40 S 1200 80, 1440 30 V80 H0Z"/></svg>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+      <div class="container sobre__grade">
+        <div class="bilhete">
+          <p class="manuscrito manuscrito--grande">“Se a gente não se divertir, o que é que a gente vai fazer?”</p>
+          <span>— Elis Regina</span>
+        </div>
+        <div>
+          <h2>Um jardim para vestir</h2>
+          <p>A <strong>Jardim Mon Dieu!</strong> nasceu da vontade de transformar flores, tecidos e cores em acessórios que fazem a gente se sentir em festa — no dia a dia, no encontro, na folia.</p>
+          <p>Cada peça é cortada, costurada e montada à mão, uma a uma. Por isso nenhuma é exatamente igual à outra: tem o jeito de quem fez e o brilho de quem usa.</p>
+          <ul class="selos">
+            <li><span>✿</span> Feito à mão</li>
+            <li><span>✿</span> Peças autorais</li>
+            <li><span>✿</span> Encomendas sob medida</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLEÇÕES -->
+    <section class="colecoes" id="colecoes">
+      <div class="container">
+        <p class="manuscrito centro">nossas</p>
+        <h2 class="centro">Coleções</h2>
+        <div class="colecoes__grade" id="lista-colecoes"></div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section class="produtos" id="produtos">
+      <div class="container">
+        <p class="manuscrito centro">escolha a sua flor</p>
+        <h2 class="centro">Produtos</h2>
+        <div class="filtros" role="tablist" aria-label="Filtrar produtos">
+          <button class="filtro ativo" data-filtro="todos">Todos</button>
+          <button class="filtro" data-filtro="brincos">Brincos</button>
+          <button class="filtro" data-filtro="cabelo">Flores de cabelo</button>
+          <button class="filtro" data-filtro="colares">Colares</button>
+          <button class="filtro" data-filtro="carnaval">Carnaval</button>
+        </div>
+        <p class="filtro-colecao" id="filtro-colecao" hidden></p>
+        <div class="produtos__grade" id="lista-produtos"></div>
+      </div>
+    </section>
+
+    <!-- ENCOMENDAS -->
+    <section class="encomendas" id="encomendas">
+      <div class="container encomendas__caixa">
+        <div>
+          <p class="manuscrito">eu acho é pouco!</p>
+          <h2>Quer uma peça do seu jeito?</h2>
+          <p>Fazemos encomendas para casamentos, formaturas, aniversários e para o Carnaval. Conte a cor, a ocasião e a ideia — a gente transforma em flor.</p>
+        </div>
+        <div class="passos">
+          <div class="passo"><b>1</b><span>Chame no WhatsApp</span></div>
+          <div class="passo"><b>2</b><span>Conte sua ideia</span></div>
+          <div class="passo"><b>3</b><span>Receba sua peça feita à mão</span></div>
+          <a href="#" class="btn btn--claro" data-whatsapp="Olá! Gostaria de fazer uma encomenda na Jardim Mon Dieu!">Fazer encomenda</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="insta">
+      <div class="container centro">
+        <p class="manuscrito">acompanhe o jardim</p>
+        <h2>Novidades toda semana no Instagram</h2>
+        <a href="#" class="btn" data-instagram>Seguir @jardimmondieu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div class="marca marca--rodape">
+        <img src="img/logo.svg" alt="" width="64" height="64">
+        <span>Jardim Mon Dieu!</span>
+      </div>
+      <p>Celebrar é necessário, principalmente a você.</p>
+      <div class="rodape__links">
+        <a href="#" data-instagram>Instagram</a>
+        <a href="#" data-whatsapp="Olá! Vim pelo site da Jardim Mon Dieu!">WhatsApp</a>
+      </div>
+      <small>© <span id="ano"></span> Jardim Mon Dieu! Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante" data-whatsapp="Olá! Vim pelo site da Jardim Mon Dieu!" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.4z"/></svg>
+  </a>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

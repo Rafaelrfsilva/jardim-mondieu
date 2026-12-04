@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Jardim Mon Dieu!">
+  <defs>
+    <radialGradient id="fundo" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#F2C14E"/>
+      <stop offset="1" stop-color="#D99A1E"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#fundo)"/>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#3A2414" stroke-width="3"/>
+  <!-- caule -->
+  <path d="M100 74 C 98 100, 104 128, 96 168" fill="none" stroke="#2F3B1F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 140 C 112 130, 124 132, 128 124 C 116 122, 106 128, 100 140 Z" fill="#2F3B1F"/>
+  <!-- flor -->
+  <g transform="translate(100 56)" fill="#A3161F" stroke="#3A2414" stroke-width="2.2">
+    <g id="p"><path d="M0 0 C -14 -10, -12 -34, 0 -38 C 12 -34, 14 -10, 0 0 Z"/></g>
+    <use href="#p" transform="rotate(72)"/>
+    <use href="#p" transform="rotate(144)"/>
+    <use href="#p" transform="rotate(216)"/>
+    <use href="#p" transform="rotate(288)"/>
+    <g fill="none" stroke="#3A2414" stroke-width="1.4">
+      <path d="M0 -6 L0 -28"/><path d="M5 -2 L24 -9" /><path d="M3 5 L15 22"/><path d="M-3 5 L-15 22"/><path d="M-5 -2 L-24 -9"/>
+    </g>
+    <circle r="6" fill="#3A2414"/>
+  </g>
+  <g font-family="Caveat, 'Segoe Print', 'Comic Sans MS', cursive" font-weight="700" fill="#3A2414" text-anchor="middle">
+    <text x="100" y="130" font-size="27" textLength="128" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 100 130)">JARDIM MON</text>
+    <text x="118" y="158" font-size="26" textLength="52" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 118 158)">DIEU</text>
+  </g>
+</svg>
